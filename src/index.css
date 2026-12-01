@@ -1,0 +1,159 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+/* Lenis: scroll mulus ditangani JS, jadi matikan smooth bawaan CSS agar tidak bentrok */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+body {
+  -webkit-font-smoothing: antialiased;
+}
+/* ============ TEMA: terang & gelap ============ */
+:root {
+  color-scheme: light;
+  --c-navy: 19 48 95;
+  --c-navy-dark: 12 33 69;
+  --c-navy-light: 42 74 128;
+  --c-gold: 226 167 46;
+  --c-gold-light: 246 223 160;
+  --c-gold-dark: 168 116 15;
+  --c-cream: 251 246 234;
+  --c-sand: 239 229 207;
+  --c-line: 228 216 190;
+  --c-ink: 28 35 51;
+  --c-muted: 91 98 115;
+  --c-white: 255 255 255;
+  --c-panel: 19 48 95;      /* panel besar yang selalu gelap */
+  --c-paper: 251 246 234;   /* teks di atas panel gelap */
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-navy: 232 218 188;       /* judul & tombol utama jadi krem terang */
+  --c-navy-light: 247 238 214;
+  --c-gold-dark: 224 178 78;
+  --c-cream: 17 21 33;         /* latar halaman */
+  --c-sand: 30 37 56;
+  --c-line: 52 61 85;
+  --c-ink: 238 234 224;
+  --c-muted: 160 168 186;
+  --c-white: 25 31 47;         /* kartu & input */
+  --c-panel: 24 46 88;
+}
+body {
+  background: rgb(var(--c-cream));
+  color: rgb(var(--c-ink));
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+:root[data-theme='dark'] img:not([data-keep]) { filter: brightness(0.92); }
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] textarea { color-scheme: dark; }
+
+/* Pola jahitan rajut (knit stitch) */
+.bg-knit {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22' viewBox='0 0 28 22'%3E%3Cpath d='M3 3c2 7 6 12 11 16M25 3c-2 7-6 12-11 16' fill='none' stroke='%2313305F' stroke-opacity='0.07' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.bg-knit-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22' viewBox='0 0 28 22'%3E%3Cpath d='M3 3c2 7 6 12 11 16M25 3c-2 7-6 12-11 16' fill='none' stroke='%23FFFFFF' stroke-opacity='0.06' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Transisi halus saat foto berganti sesuai warna */
+@keyframes color-fade { from { opacity: 0.35; } to { opacity: 1; } }
+.color-fade { animation: color-fade 280ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .color-fade { animation: none; } }
+
+/* Pola rajut di mode gelap: garis putih tipis */
+:root[data-theme='dark'] .bg-knit {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22' viewBox='0 0 28 22'%3E%3Cpath d='M3 3c2 7 6 12 11 16M25 3c-2 7-6 12-11 16' fill='none' stroke='%23FFFFFF' stroke-opacity='0.045' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ===== Google Translate: sembunyikan UI bawaan, kita pakai pemilih bahasa sendiri ===== */
+.rd-gt-host {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+.goog-tooltip { box-shadow: none !important; }
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+body { top: 0 !important; position: static !important; }
+
+/* ===== Resi / bukti pemesanan ===== */
+/* Sobekan kertas: lubang setengah lingkaran di tepi kiri & kanan pertemuan kepala dan badan resi */
+.receipt-top {
+  -webkit-mask:
+    radial-gradient(circle 11px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 11px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.receipt-bottom {
+  -webkit-mask:
+    radial-gradient(circle 11px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 11px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+
+/* Paksa warna terang (untuk hasil cetak, walau situs sedang mode gelap) */
+.theme-light {
+  color-scheme: light;
+  --c-navy: 19 48 95;
+  --c-navy-dark: 12 33 69;
+  --c-navy-light: 42 74 128;
+  --c-gold: 226 167 46;
+  --c-gold-light: 246 223 160;
+  --c-gold-dark: 168 116 15;
+  --c-cream: 251 246 234;
+  --c-sand: 239 229 207;
+  --c-line: 228 216 190;
+  --c-ink: 28 35 51;
+  --c-muted: 91 98 115;
+  --c-white: 255 255 255;
+  --c-panel: 19 48 95;
+  --c-paper: 251 246 234;
+  color: rgb(var(--c-ink));
+}
+.theme-light img { filter: none !important; }
+
+.print-only { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  #root, .no-print { display: none !important; }
+  html, body { background: #fff !important; }
+  .print-only {
+    display: block !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  .receipt-top, .receipt-bottom { break-inside: avoid; }
+}

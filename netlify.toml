@@ -1,0 +1,37 @@
+
+# ==================================================
+# NETLIFY - HTTP SECURITY HEADERS
+# OPTIMIZED CONTENT SECURITY POLICY
+# ==================================================
+
+[[headers]]
+  for = "/*"
+
+  [headers.values]
+
+    # 1. CONTENT SECURITY POLICY
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' blob: https:; frame-src 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests"
+
+    # 2. HTTP STRICT TRANSPORT SECURITY
+    Strict-Transport-Security = "max-age=31536000"
+
+    # 3. X-CONTENT-TYPE-OPTIONS
+    X-Content-Type-Options = "nosniff"
+
+    # 4. X-FRAME-OPTIONS
+    X-Frame-Options = "SAMEORIGIN"
+
+    # 5. REFERRER POLICY
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # 6. PERMISSIONS POLICY
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+    # 7. CROSS ORIGIN RESOURCE POLICY
+    Cross-Origin-Resource-Policy = "same-origin"
+
+    # 8. CROSS ORIGIN OPENER POLICY
+    Cross-Origin-Opener-Policy = "same-origin"
+
+    # 9. CROSS ORIGIN EMBEDDER POLICY
+    Cross-Origin-Embedder-Policy = "unsafe-none"
